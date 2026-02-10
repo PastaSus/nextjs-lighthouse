@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import Head from 'next/head';
-import dynamic from 'next/dynamic';
+import { useState } from "react";
+import Head from "next/head";
+import dynamic from "next/dynamic";
 
-import { countries } from '../countries';
-import styles from '../styles/Home.module.css';
-import Image from 'next/image';
+import { countries } from "../countries";
+import styles from "../styles/Home.module.css";
+import Image from "next/image";
 
-const CodeSampleModal = dynamic(() => import('../components/CodeSampleModal'), {
+const CodeSampleModal = dynamic(() => import("../components/CodeSampleModal"), {
   ssr: false,
 });
 
@@ -49,11 +49,11 @@ export default function Start({ countries }) {
             onChange={async (e) => {
               const { value } = e.currentTarget;
               // Dynamically load libraries
-              const Fuse = (await import('fuse.js')).default;
-              const _ = (await import('lodash')).default;
+              const Fuse = (await import("fuse.js")).default;
+              const _ = (await import("lodash")).default;
 
               const fuse = new Fuse(countries, {
-                keys: ['name'],
+                keys: ["name"],
                 threshold: 0.3,
               });
 
